@@ -1,7 +1,7 @@
 # Focus Tiles
 
 A free, open source macOS menu bar app that launches your apps and puts every window back
-where it belongs. Built with a 32:9 ultrawide in mind, and works on a laptop panel too.
+where it belongs. Works on any monitor.
 
 **Website:** https://darixn.github.io/focus-tiles/
 
@@ -31,7 +31,7 @@ Grant Accessibility permission when asked; the app needs it to move windows.
 ## Privacy
 
 No network calls, telemetry or auto-updater, and no third-party dependencies. Public macOS
-APIs only. Window titles are never stored or logged.
+APIs only.
 
 ## Development
 
