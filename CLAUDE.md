@@ -20,7 +20,7 @@ Personal native macOS menu bar app: launches apps and snaps their windows into s
   `AXWindow` (Accessibility wrapper), `Capture`, `RestoreEngine` (one `AppWorker` actor per
   app, each on its own queue), `AppHider`, `HotkeyCenter` (Carbon hotkeys), `EditorView`, `ImportPreviewView`, `LoginItem`, `Theme` (all colours and shared controls), `MainWindowView` (the app window: layouts, snapping, dimming, monitors, general),
   `SnapController` (manual snapping; settings in UserDefaults),
-  `FocusDimmer` (dimming and glow for the focused window), `FocusSession` (timed hiding),
+  `FocusDimmer` (dims behind the focused window), `FocusSession` (timed hiding),
   `AppRules` (per-app placement on new windows; the one opt-in exception to "no auto tiling"),
   `AppCatalog` (app lookup by bundle ID), other views.
 - Display name, bundle ID and version: `scripts/config.sh`. Never change the bundle ID.
@@ -60,7 +60,8 @@ Stop at the end of each phase, list what to test by hand, and wait for approval.
 6. Focus Filter, so turning on a Focus can select a layout (built; `FocusFilter.swift` must stay
    self-contained because `scripts/build.sh` compiles it alone for App Intents metadata)
 
-Also built: dimming and glow, focus sessions, per-app rules.
+Also built: dimming, focus sessions, per-app rules.
+A glow border around the active window was tried and removed: too much.
 Not possible with public APIs: keeping another app's window always on top.
 
 Restoring browser tabs, folders or documents stays out of scope.

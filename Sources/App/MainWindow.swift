@@ -404,9 +404,6 @@ private struct DimPane: View {
         Card {
             SwitchRow(title: "Dim other windows", detail: "Everything behind the window you're using fades.",
                       isOn: $dimmer.enabled)
-            Divider()
-            SwitchRow(title: "Glow around the active window", detail: "A violet edge marks where you are.",
-                      isOn: $dimmer.glow)
         }
         Card(title: "Strength") {
             illustration
