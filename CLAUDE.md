@@ -68,3 +68,5 @@ Not possible with public APIs: keeping another app's window always on top.
 Restoring browser tabs, folders or documents stays out of scope.
 
 Out of scope: real Spaces, automatic tiling of new windows, App Store, restoring documents or tabs.
+- When `docs/style.css` or `docs/site.js` changes, update its `?v=` in `docs/index.html`
+  (first 8 characters of `shasum`), or browsers keep the old copy.
