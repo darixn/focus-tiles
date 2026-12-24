@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Focus Tiles — your desk, one click away</title>
+<meta name="description" content="A native macOS menu bar app that launches your apps and puts every window back where it belongs.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self'; script-src 'self'; img-src 'self'">
+<link rel="icon" href="img/icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#top"><img src="img/icon.png" alt="" width="30" height="30">Focus Tiles</a>
+  <nav><a href="#demo">Demo</a><a href="#tour">Tour</a><a href="#features">Features</a><a href="#shortcuts">Shortcuts</a><a href="#privacy">Privacy</a><a class="pill primary" href="#install">Build it</a></nav>
+</header>
+
+<main id="top">
+<section class="hero">
+  <p class="eyebrow">Free and open source · For macOS</p>
+  <h1>Your whole desk,<br><span class="grad">one click away.</span></h1>
+  <p class="lead">Arrange your windows once. Focus Tiles saves the layout, launches the apps and puts every window back, on a 32:9 ultrawide or a laptop panel.</p>
+  <p class="actions"><a class="pill primary" href="#demo">Try the demo</a><a class="pill" href="#features">See every feature</a></p>
+</section>
+
+<section id="demo" class="demo">
+  <div class="monitor" id="monitor" data-layout="work">
+    <div class="win w1"><i></i><i></i><i></i><b></b></div>
+    <div class="win w2"><i></i><i></i><i></i><b></b></div>
+    <div class="win w3"><i></i><i></i><i></i><b></b></div>
+    <div class="win w4"><i></i><i></i><i></i><b></b></div>
+  </div>
+  <div class="stand"></div>
+  <div class="controls">
+    <div class="chips" role="group" aria-label="Demo layouts">
+      <button class="pill on" data-pick="work" aria-pressed="true">Work</button>
+      <button class="pill" data-pick="comms" aria-pressed="false">Comms</button>
+      <button class="pill" data-pick="writing" aria-pressed="false">Writing</button>
+    </div>
+    <label class="switch"><input type="checkbox" id="dim"> Dim other windows</label>
+    <label class="range">Strength <input type="range" id="strength" min="10" max="90" value="55"></label>
+  </div>
+  <p class="hint">Pick a layout, switch on dimming, then click a window.</p>
+</section>
+
+<section id="tour" class="tour">
+  <h2>Take the tour</h2>
+  <p class="sub">The real app, shown with sample data.</p>
+  <div class="chips tabs" role="group" aria-label="Screens">
+    <button class="pill on" data-shot="layouts" aria-pressed="true">Layouts</button>
+    <button class="pill" data-shot="editor" aria-pressed="false">Editor</button>
+    <button class="pill" data-shot="snapping" aria-pressed="false">Snapping</button>
+    <button class="pill" data-shot="dimming" aria-pressed="false">Dimming</button>
+    <button class="pill" data-shot="focus" aria-pressed="false">Focus</button>
+    <button class="pill" data-shot="rules" aria-pressed="false">App Rules</button>
+    <button class="pill" data-shot="monitors" aria-pressed="false">Monitors</button>
+    <button class="pill" data-shot="general" aria-pressed="false">General</button>
+  </div>
+  <figure><img id="shot" src="img/layouts.png" alt="The Layouts screen"><figcaption id="caption">Every layout at a glance, with a picture of your monitor.</figcaption></figure>
+</section>
+
+<section id="features">
+  <h2>Everything it does</h2>
+  <div class="grid">
+    <article><h3>Layouts</h3><ul>
+      <li>Capture what's on screen and untick what you don't want</li>
+      <li>Restore launches missing apps and waits for their windows</li>
+      <li>Several windows from one app, matched by best fit</li>
+      <li>Positions saved as fractions of the screen, never pixels</li>
+      <li>Rename, delete and re-capture</li>
+      <li>Quiet notices for anything that couldn't be placed</li></ul></article>
+    <article><h3>Desktops</h3><ul>
+      <li>Choosing a layout hides apps from your other layouts</li>
+      <li>Apps in no layout are left alone</li>
+      <li>Shared apps stay visible and move</li>
+      <li>A global shortcut for each layout</li>
+      <li>The active layout is marked</li></ul></article>
+    <article><h3>Monitors</h3><ul>
+      <li>A separate arrangement per monitor setup</li>
+      <li>Switches when you dock or undock</li>
+      <li>Falls back to scaling on a new screen</li></ul></article>
+    <article><h3>Editor</h3><ul>
+      <li>Drag and resize tiles on a picture of your screen</li>
+      <li>Snaps to neighbors, halves, thirds and quarters</li>
+      <li>Presets, and add or remove apps</li>
+      <li>Preview a laptop screen, or move tiles between monitors</li></ul></article>
+    <article><h3>Window snapping</h3><ul>
+      <li>Halves, quarters, thirds, fourths, sixths, eighths, ninths</li>
+      <li>Drag to edges and corners, with a preview</li>
+      <li>Press again to cycle ½, ⅔ and ⅓</li>
+      <li>Maximize, center, grow, shrink, restore, change monitor</li>
+      <li>Adjustable gaps and ignored apps</li></ul></article>
+    <article><h3>Focus</h3><ul>
+      <li>Dim everything behind the window in use</li>
+      <li>Timed sessions that keep chosen apps hidden</li>
+      <li>A macOS Focus Filter that can choose your layout</li></ul></article>
+    <article><h3>App rules</h3><ul>
+      <li>Send an app's new windows to the same spot every time</li>
+      <li>Any app: nothing is hardcoded</li></ul></article>
+    <article><h3>Portability</h3><ul>
+      <li>Export every layout to one JSON file</li>
+      <li>Preview before importing, then add or replace</li>
+      <li>Imports are strictly validated; apps are bundle IDs only</li>
+      <li>Launch at login</li></ul></article>
+  </div>
+</section>
+
+<section id="shortcuts">
+  <h2>Snapping shortcuts</h2>
+  <p class="sub">Defaults. Change any of them in the app.</p>
+  <table>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>←↑↓→</kbd></th><td>Halves</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>U I J K</kbd></th><td>Corners</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>D F G</kbd></th><td>Left, center and right third</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>E R T</kbd></th><td>Left, center and right two thirds</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>↩</kbd></th><td>Maximize</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⇧</kbd><kbd>↑</kbd></th><td>Maximize height</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>C</kbd></th><td>Center</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>−</kbd> <kbd>=</kbd></th><td>Smaller and larger</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌫</kbd></th><td>Restore</td></tr>
+    <tr><th scope="row"><kbd>⌃</kbd><kbd>⌥</kbd><kbd>⌘</kbd><kbd>←→</kbd></th><td>Previous and next monitor</td></tr>
+  </table>
+</section>
+
+<section id="privacy">
+  <h2>Private by design</h2>
+  <div class="grid three">
+    <article><h3>Stays on your Mac</h3><p>No network calls, telemetry, iCloud or auto-updater. No third-party code.</p></article>
+    <article><h3>Public APIs only</h3><p>No disabling SIP and no private Spaces APIs. Hardened runtime on.</p></article>
+    <article><h3>Never your titles</h3><p>Window titles are shown while you capture, and never stored or logged.</p></article>
+  </div>
+</section>
+
+<section id="install" class="install">
+  <h2>Build it</h2>
+  <p class="sub">Free and open source under the MIT license.</p>
+  <p class="sub">macOS 14 or later, a code signing certificate (a free Apple Development one works) and Accessibility permission.</p>
+  <pre><code>scripts/install.sh
+open ~/Applications/"Focus Tiles.app"</code></pre>
+  <p class="hint">Run from the source folder. The Focus Filter needs full Xcode to build.</p>
+</section>
+</main>
+<footer>Focus Tiles 0.9.1 · Free and open source, MIT license.</footer>
+<script src="site.js"></script>
+</body>
+</html>

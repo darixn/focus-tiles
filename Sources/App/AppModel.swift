@@ -477,7 +477,8 @@ final class AppModel: ObservableObject {
     /// Built from whatever is running, so that no app is named here.
     private static func sampleLayouts() -> [Layout] {
         let frames = [(0.0, 0.0, 0.314, 1.0), (0.314, 0, 0.438, 1), (0.752, 0, 0.248, 0.56), (0.752, 0.56, 0.248, 0.44)]
-        let slots = zip(AppCatalog.running(), frames).map { app, f in
+        let apps = Snapshot.apps.isEmpty ? AppCatalog.running() : Snapshot.apps
+        let slots = zip(apps, frames).map { app, f in
             WindowSlot(bundleID: app.id, appName: app.name, order: 0, display: 0,
                        frame: FractionRect(x: f.0, y: f.1, width: f.2, height: f.3))
         }

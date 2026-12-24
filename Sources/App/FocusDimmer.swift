@@ -37,6 +37,9 @@ final class FocusDimmer: ObservableObject {
     private func configure() {
         timer?.invalidate()
         timer = nil
+        #if DEBUG
+        if Snapshot.active { return }
+        #endif
         guard dimming else { return removeOverlays() }
         // Focus can move between windows of one app without any app-level notification.
         timer = Timer.scheduledTimer(withTimeInterval: 0.15, repeats: true) { [weak self] _ in

@@ -184,6 +184,9 @@ final class SnapController: ObservableObject {
     // MARK: Dragging
 
     private func configure() {
+        #if DEBUG
+        if Snapshot.active { return }
+        #endif
         let wanted = enabled && dragEnabled
         if wanted, monitor == nil {
             // Mouse events from other apps. Keys are not observed.

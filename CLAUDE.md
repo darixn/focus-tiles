@@ -4,7 +4,8 @@ Personal native macOS menu bar app: launches apps and snaps their windows into s
 
 ## Commands
 
-- `swift run App --snapshot <folder>`: draw each screen to PNGs with sample data (debug only)
+- `swift run App --snapshot <folder> [bundle IDs]`: draw each screen to PNGs with sample data
+  (debug only). `website/` is a static one-page site using these images; no external requests.
 - `swift build`: compile
 - `swift test`: unit tests (needs Xcode)
 - `scripts/build.sh`: release build, bundle and sign into `build/`

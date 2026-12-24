@@ -17,7 +17,8 @@ enum Launcher {
         #if DEBUG
         let arguments = CommandLine.arguments
         if let flag = arguments.firstIndex(of: "--snapshot"), flag + 1 < arguments.count {
-            return Snapshot.run(into: URL(filePath: arguments[flag + 1]))
+            return Snapshot.run(into: URL(filePath: arguments[flag + 1]),
+                                bundleIDs: Array(arguments.dropFirst(flag + 2)))
         }
         #endif
         MainApp.main()

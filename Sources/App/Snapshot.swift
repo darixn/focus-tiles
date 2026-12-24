@@ -2,11 +2,20 @@
 import AppKit
 import SwiftUI
 
-/// `swift run App --snapshot <folder>` draws each screen to a PNG with sample data, without
-/// touching saved layouts, hotkeys or permissions. Debug builds only.
+/// `swift run App --snapshot <folder> [bundle IDs]` draws each screen to a PNG with sample
+/// data, without touching saved layouts, hotkeys or permissions. The sample apps are the ones
+/// given, or else whatever is running. Debug builds only.
 @MainActor
 enum Snapshot {
-    static func run(into folder: URL) {
+    /// Set while drawing, so that no overlay or event monitor is started.
+    static var active = false
+    static var apps: [AppCatalog.App] = []
+
+    static func run(into folder: URL, bundleIDs: [String]) {
+        active = true
+        apps = bundleIDs.compactMap { id in
+            AppCatalog.installedName(id).map { AppCatalog.App(id: id, name: $0.replacingOccurrences(of: ".app", with: "")) }
+        }
         let app = NSApplication.shared
         app.setActivationPolicy(.prohibited)
         let model = AppModel(preview: true)
@@ -32,7 +41,12 @@ enum Snapshot {
         host.frame = CGRect(origin: .zero, size: size)
         host.layoutSubtreeIfNeeded()
         RunLoop.main.run(until: Date().addingTimeInterval(0.6))
-        guard let bitmap = host.bitmapImageRepForCachingDisplay(in: host.bounds) else { return }
+        // Twice the point size, for sharp images.
+        guard let bitmap = NSBitmapImageRep(
+            bitmapDataPlanes: nil, pixelsWide: Int(size.width) * 2, pixelsHigh: Int(size.height) * 2,
+            bitsPerSample: 8, samplesPerPixel: 4, hasAlpha: true, isPlanar: false,
+            colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0) else { return }
+        bitmap.size = size
         host.cacheDisplay(in: host.bounds, to: bitmap)
         try? bitmap.representation(using: .png, properties: [:])?.write(to: url)
     }
