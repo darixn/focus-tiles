@@ -3,6 +3,8 @@
 A free, open source macOS menu bar app that launches your apps and puts every window back
 where it belongs. Built with a 32:9 ultrawide in mind, and works on a laptop panel too.
 
+**Website:** https://darixn.github.io/focus-tiles/
+
 ## Features
 
 - **Layouts:** capture the windows on screen, then restore them in one click or with a shortcut
